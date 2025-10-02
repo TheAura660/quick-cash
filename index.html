@@ -1,36 +1,250 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0"/> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Quick Cash – Earn UGX Daily by Completing Tasks</title> <meta name="description" content="Join Quick Cash and earn UGX by watching videos, inviting friends, and completing simple tasks. Legit, fast, and mobile-friendly."> <meta name="keywords" content="Quick Cash, earn UGX online, Uganda tasks, mobile money, legit earning platform"> <meta name="robots" content="index, follow"> <style> body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f9fbfc; color: #222; } header { background: #1d3557; color: #fff; padding: 1.5rem; text-align: center; font-weight: bold; font-size: 1.4rem; } .container { max-width: 500px; margin: auto; padding: 1rem; } .card { background: #fff; border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); } .card h2 { margin: 0 0 0.5rem; font-size: 1.2rem; font-weight: bold; color: #1d3557; } .balance { font-size: 1.8rem; font-weight: bold; color: #2a9d8f; } ul { padding-left: 1.2rem; margin: 0.5rem 0 0; } ul li { margin-bottom: 0.4rem; font-weight: bold; } .btn-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; } button { flex: 1 1 48%; padding: 0.8rem; border: none; border-radius: 8px; background: #457b9d; color: #fff; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.3s ease; } button:hover { background: #1d3557; } @media (max-width: 480px) { button { flex: 1 1 100%; } } .panel { display: none; animation: fadeIn 0.3s ease-in-out; } @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } } </style> </head> <body> <header> Quick Cash </header> <div class="container"><!-- Hidden anchors for auto-sorting --> <div id="insert_balance" style="display:none;"></div> <div id="insert_welcome" style="display:none;"></div> <div id="insert_quick_actions" style="display:none;"></div> <div id="insert_deposit_panel" style="display:none;"></div> <div id="insert_withdraw_panel" style="display:none;"></div> <div id="insert_share_panel" style="display:none;"></div> <div id="insert_earnings_panel" style="display:none;"></div> <div id="insert_chat" style="display:none;"></div> <div class="card"> <h2>My Balance</h2> <p class="balance"><strong>UGX</strong> <span id="accountBalance">000</span></p> </div> <div class="card"> <h2>Quick Offers</h2> <ul> <li>UGX 10000 Invite 3 Friends</li> <li>UGX 7000 Share Link</li> <li>UGX 3,000 deposit bonus</li> </ul> </div> <div class="card"> <h2>Actions</h2> <div class="btn-group"> <button onclick="showPanel('deposit')">Deposit</button> <button onclick="showPanel('withdraw')">Withdraw</button> <button onclick="showPanel('share')">Share</button> <button onclick="showPanel('earnings')">Tasks</button> </div> </div> <!-- Deposit Panel --> <div id="deposit" class="card panel"> <h2>Deposit</h2> <p>Send Mobile Money to <strong>0707215829 (Manager)</strong></p> <p>Minimum deposit: <strong>UGX 5000</strong></p> <p>Once sent, your dashboard will be unlocked shortly.</p> </div> <!-- Withdraw Panel --> <div id="withdraw" class="card panel"> <h2>Withdraw</h2> <p>To withdraw your earnings, enter your Mobile Money number and amount on the withdrawal page.</p> <p>Minimum withdrawal: <strong>UGX 5,000</strong></p> <p>Withdrawals are processed within 10 to 15 mins.</p> </div> <!-- Share Panel --> <div id="share" class="card panel"> <h2>Share</h2> <p>Invite friends and earn bonuses:</p> <p>Your referral link:</p> <p><strong>https://quickcash.netflify.net</strong></p> <button onclick="shareLink()">Share Now</button> </div> <!-- Earnings Panel --> <div id="earnings" class="card panel"> <h2>Forex Trading Tasks</h2> <p>Watch these short videos and earn UGX 500 per video:</p> <iframe width="100%" height="250" src="https://www.youtube.com/embed/0BowPSrbVc0" frameborder="0" allowfullscreen></iframe> <button onclick="completeTask(this)">Watched</button><br><br> <iframe width="100%" height="250" src="https://www.youtube.com/embed/dmC0Fq9TqQE" frameborder="0" allowfullscreen></iframe> <button onclick="completeTask(this)">Watched</button><br><br> <iframe width="100%" height="250" src="https://www.youtube.com/embed/D4w7-QuVwME" frameborder="0" allowfullscreen></iframe> <button onclick="completeTask(this)">Watched</button><br><br> <iframe width="100%" height="250" src="https://www.youtube.com/embed/m4WOwgUMQuc" frameborder="0" allowfullscreen></iframe> <button onclick="completeTask(this)">Watched</button><br><br> <iframe width="100%" height="250" src="https://www.youtube.com/embed/6Mu_UGGKe8o" frameborder="0" allowfullscreen></iframe> <button onclick="completeTask(this)">Watched</button> <p><strong>Total Earned: UGX 2,500</strong> after watching all 5.</p> </div> <!-- Chatbot --> <div class="card"> <h2>Live Chat Support</h2> <div id="chatBox" style="height:200px; overflow-y:auto; background:#f1f1f1; padding:1rem; border-radius:8px;"> <p><strong>Support:</strong> Hi How can I help you today?</p> </div> <input type="text" id="chatInput" placeholder="Type your message..." style="width:100%; margin-top:0.5rem; padding:0.6rem; border-radius:8px; border:1px solid #ccc;" /> <button onclick="sendMessage()" style="margin-top:0.5rem;">Send</button> </div> </div> <script> function showPanel(id) { const panels = document.querySelectorAll('.panel'); panels.forEach(p => p.style.display = 'none'); const target = document.getElementById(id); if (target) { target.style.display = 'block'; target.scrollIntoView({ behavior: 'smooth' }); } } function shareLink() { navigator.share ? navigator.share({ title: "Eezzy Money", text: "Join Quick Cash and earn legit income 💸", url: "https://quickcash.netflify.app" }) : alert("Copy this link: https://quickcash.netflify.app"); } function sendMessage() { const input = document.getElementById("chatInput"); const chatBox = document.getElementById("chatBox"); const msg = input.value.trim(); if (msg) { chatBox.innerHTML += `<p><strong>You:</strong> ${msg}</p>`; chatBox.innerHTML += `<p><strong>Support:</strong> Thanks! We'll get back to you shortly.</p>`; input.value = ""; chatBox.scrollTop = chatBox.scrollHeight; } } let balance = 0; function completeTask(button) { balance += 500; document.getElementById("accountBalance").textContent = balance; button.disabled = true; button.textContent = "✓ Earned UGX 500"; } </script> <script>
-window.addEventListener("DOMContentLoaded", () => {
-  let balance = parseInt(localStorage.getItem("balance")) || 0;
-  document.getElementById("accountBalance").textContent = balance;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Eezzy Money – Earn UGX Daily by Completing Tasks</title>
+    <meta name="description" content="Join Eezzy Money and earn UGX by watching videos, inviting friends, and completing simple tasks. Legit, fast, and mobile-friendly.">
+    <meta name="keywords" content="Eezzy Money, earn UGX online, Uganda tasks, mobile money, legit earning platform">
+    <meta name="robots" content="index, follow">
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f9fbfc; color: #222; }
+        header { background: #1d3557; color: #fff; padding: 1.5rem; text-align: center; font-weight: bold; font-size: 1.4rem; }
+        .container { max-width: 500px; margin: auto; padding: 1rem; }
+        .card { background: #fff; border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .card h2 { margin: 0 0 0.5rem; font-size: 1.2rem; font-weight: bold; color: #1d3557; }
+        .balance { font-size: 1.8rem; font-weight: bold; color: #2a9d8f; }
+        ul { padding-left: 1.2rem; margin: 0.5rem 0 0; }
+        ul li { margin-bottom: 0.4rem; font-weight: bold; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+        button { flex: 1 1 48%; padding: 0.8rem; border: none; border-radius: 8px; background: #457b9d; color: #fff; font-weight: bold; font-size: 1rem; cursor: pointer; transition: background 0.3s ease; }
+        button:hover { background: #1d3557; }
+        @media (max-width: 480px) { button { flex: 1 1 100%; } }
+        .panel { display: none; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <header>
+        Eezzy Money Dashboard
+    </header>
+    <div class="container">
+        <div id="insert_balance" style="display:none;"></div>
+        <div id="insert_welcome" style="display:none;"></div>
+        <div id="insert_quick_actions" style="display:none;"></div>
+        <div id="insert_deposit_panel" style="display:none;"></div>
+        <div id="insert_withdraw_panel" style="display:none;"></div>
+        <div id="insert_share_panel" style="display:none;"></div>
+        <div id="insert_earnings_panel" style="display:none;"></div>
+        <div id="insert_chat" style="display:none;"></div>
 
-  const taskButtons = document.querySelectorAll("#earnings button");
-  const now = Date.now();
+        <div class="card">
+            <h2>Account Balance</h2>
+            <p class="balance"><strong>UGX</strong> <span id="accountBalance">0</span></p>
+        </div>
 
-  taskButtons.forEach((button, index) => {
-    const taskKey = `task${index + 1}`;
-    const lastDone = parseInt(localStorage.getItem(taskKey));
+        <div class="card">
+            <h2>Welcome Offers</h2>
+            <ul>
+                <li>✅ UGX 20000 Invite 3 Friends</li>
+                <li>✅ UGX 15000 Share Link</li>
+                <li>✅ UGX 5,000 deposit bonus</li>
+            </ul>
+        </div>
 
-    if (lastDone && now - lastDone < 86400000) {
-      button.disabled = true;
-      button.textContent = "✓ Earned UGX 500";
-    } else {
-      button.disabled = false;
-      button.textContent = "Watched";
-      if (lastDone && now - lastDone >= 86400000) {
-        localStorage.removeItem(taskKey);
-      }
-    }
+        <div class="card">
+            <h2>Quick Actions</h2>
+            <div class="btn-group">
+                <button onclick="showPanel('deposit')">Deposit</button>
+                <button onclick="showPanel('withdraw')">Withdraw</button>
+                <button onclick="showPanel('share')">Share</button>
+                <button onclick="showPanel('earnings')">Tasks</button>
+            </div>
+        </div>
 
-    button.addEventListener("click", () => {
-      if (!localStorage.getItem(taskKey)) {
-        balance += 500;
-        localStorage.setItem("balance", balance);
-        localStorage.setItem(taskKey, Date.now());
-        document.getElementById("accountBalance").textContent = balance;
-        button.disabled = true;
-        button.textContent = "✓ Earned UGX 500";
-      }
-    });
-  });
-});
-</script></body><script> window.addEventListener("DOMContentLoaded", () => { document.querySelectorAll("[data-insert]").forEach(el => { const targetId = el.getAttribute("data-insert"); const target = document.getElementById(targetId); if (target) { target.insertAdjacentElement("beforebegin", el.firstElementChild); el.remove(); } }); }); </script> </html>
+        <div id="deposit" class="card panel">
+            <h2>Deposit</h2>
+            <p>Send Mobile Money to <strong>0762292208 (Annet)</strong></p>
+            <p>Minimum deposit: <strong>UGX 15000</strong></p>
+            <p>Once sent, your dashboard will be unlocked shortly.</p>
+        </div>
+
+        <div id="withdraw" class="card panel">
+            <h2>Withdraw</h2>
+            <p>To withdraw your earnings, enter your Mobile Money number and amount on the withdrawal page.</p>
+            <p>Minimum withdrawal: <strong>UGX 5,000</strong></p>
+            <p>Withdrawals are processed within 10 to 15 mins.</p>
+        </div>
+
+        <div id="share" class="card panel">
+            <h2>Share</h2>
+            <p>Invite friends and earn bonuses:</p>
+            <p>Your referral link:</p>
+            <p><strong>https://eezzymoney.com/ref/Aura</strong></p>
+            <button onclick="shareLink()">Share Now</button>
+        </div>
+
+        <div id="earnings" class="card panel">
+            <h2>Forex Trading Tasks</h2>
+            <p>Watch these short videos and earn UGX 1,000 per video:</p>
+
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/0BowPSrbVc0" frameborder="0" allowfullscreen></iframe>
+            <button onclick="completeTask(this)" data-video-id="video1">Watched</button><br><br>
+
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/dmC0Fq9TqQE" frameborder="0" allowfullscreen></iframe>
+            <button onclick="completeTask(this)" data-video-id="video2">Watched</button><br><br>
+
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/D4w7-QuVwME" frameborder="0" allowfullscreen></iframe>
+            <button onclick="completeTask(this)" data-video-id="video3">Watched</button><br><br>
+
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/m4WOwgUMQuc" frameborder="0" allowfullscreen></iframe>
+            <button onclick="completeTask(this)" data-video-id="video4">Watched</button><br><br>
+
+            <iframe width="100%" height="250" src="https://www.youtube.com/embed/6Mu_UGGKe8o" frameborder="0" allowfullscreen></iframe>
+            <button onclick="completeTask(this)" data-video-id="video5">Watched</button>
+            <p><strong>Total potential daily earning: UGX 10,000</strong> (UGX 5,000 from videos + UGX 5,000 next-day bonus).</p>
+        </div>
+
+        <div class="card">
+            <h2>Live Chat Support</h2>
+            <div id="chatBox" style="height:200px; overflow-y:auto; background:#f1f1f1; padding:1rem; border-radius:8px;">
+                <p><strong>Support:</strong> Hi How can I help you today?</p>
+            </div>
+            <input type="text" id="chatInput" placeholder="Type your message..." style="width:100%; margin-top:0.5rem; padding:0.6rem; border-radius:8px; border:1px solid #ccc;" />
+            <button onclick="sendMessage()" style="margin-top:0.5rem;">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // Local storage keys and time constant
+        const videoStatesKey = 'eezzyMoneyVideoStates';
+        const lastBonusTimeKey = 'eezzyMoneyLastBonusTime';
+        const twentyFourHours = 24 * 60 * 60 * 1000;
+        const NEXT_DAY_BONUS = 5000; // The requested UGX 5,000 bonus
+
+        // Balance loaded from storage, defaults to 0
+        let balance = parseFloat(localStorage.getItem('eezzyMoneyBalance')) || 0;
+
+        function updateBalanceDisplay() {
+            // Ensure the display shows 0 if the actual balance is 0
+            document.getElementById("accountBalance").textContent = balance.toLocaleString('en-US');
+        }
+
+        function saveBalance() {
+            localStorage.setItem('eezzyMoneyBalance', balance);
+        }
+
+        function getSavedVideoStates() {
+            const states = localStorage.getItem(videoStatesKey);
+            return states ? JSON.parse(states) : {};
+        }
+
+        function saveVideoStates(states) {
+            localStorage.setItem(videoStatesKey, JSON.stringify(states));
+        }
+
+        function initializeDashboard() {
+            updateBalanceDisplay();
+            const videoButtons = document.querySelectorAll('#earnings button[data-video-id]');
+            const savedStates = getSavedVideoStates();
+            const now = new Date().getTime();
+
+            videoButtons.forEach(button => {
+                const videoId = button.getAttribute('data-video-id');
+                const videoState = savedStates[videoId];
+
+                if (videoState && now - videoState.lastClicked < twentyFourHours) {
+                    // Button was clicked less than 24 hours ago, keep it disabled
+                    button.disabled = true;
+                    button.textContent = "✓ Earned UGX 1,000";
+                } else {
+                    // More than 24 hours passed, reset the button
+                    button.disabled = false;
+                    button.textContent = "Watched";
+                    if (videoState) {
+                        delete savedStates[videoId]; // Clear old state for cleanliness
+                        saveVideoStates(savedStates);
+                    }
+                }
+            });
+        }
+
+        function completeTask(button) {
+            const videoId = button.getAttribute('data-video-id');
+            const savedStates = getSavedVideoStates();
+            const now = new Date().getTime();
+
+            // Check if the button is not disabled before processing
+            if (!button.disabled) {
+                // 1. Check for and apply the daily bonus ONLY ONCE on the first click after 24 hours
+                const lastBonusTime = parseFloat(localStorage.getItem(lastBonusTimeKey)) || 0;
+                
+                if (now - lastBonusTime >= twentyFourHours) {
+                    // 24 hours passed, this is the first task of the new cycle, grant the bonus
+                    balance += NEXT_DAY_BONUS;
+                    localStorage.setItem(lastBonusTimeKey, now); // Update the last bonus time
+                    // console.log(`Daily UGX ${NEXT_DAY_BONUS} bonus applied!`); // Debugging: Check console for this message
+                }
+
+                // 2. Add the UGX 1,000 for the task
+                balance += 1000;
+                updateBalanceDisplay();
+                saveBalance();
+
+                // 3. Disable the button and save state
+                button.disabled = true;
+                button.textContent = "✓ Earned UGX 1,000";
+
+                savedStates[videoId] = { lastClicked: now };
+                saveVideoStates(savedStates);
+            }
+        }
+
+        function showPanel(id) {
+            const panels = document.querySelectorAll('.panel');
+            panels.forEach(p => p.style.display = 'none');
+            const target = document.getElementById(id);
+            if (target) {
+                target.style.display = 'block';
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function shareLink() {
+            navigator.share ? navigator.share({
+                title: "Eezzy Money",
+                text: "Join Eezzy Money and earn legit income 💸",
+                url: "https://eezzymoney.com/ref/Aura"
+            }) : alert("Copy this link: https://eezzymoney.com/ref/Aura");
+        }
+
+        function sendMessage() {
+            const input = document.getElementById("chatInput");
+            const chatBox = document.getElementById("chatBox");
+            const msg = input.value.trim();
+            if (msg) {
+                chatBox.innerHTML += `<p><strong>You:</strong> ${msg}</p>`;
+                chatBox.innerHTML += `<p><strong>Support:</strong> Thanks! We'll get back to you shortly.</p>`;
+                input.value = "";
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+
+        // Call initializeDashboard when the page loads
+        window.addEventListener("DOMContentLoaded", initializeDashboard);
+    </script>
+</body>
+<script> 
+    // This script block handles the auto-sorting of dynamic content, keeping it as is.
+    window.addEventListener("DOMContentLoaded", () => { 
+        document.querySelectorAll("[data-insert]").forEach(el => { 
+            const targetId = el.getAttribute("data-insert"); 
+            const target = document.getElementById(targetId); 
+            if (target) { 
+                target.insertAdjacentElement("beforebegin", el.firstElementChild); 
+                el.remove(); 
+            } 
+        }); 
+    }); 
+</script> 
+</html>
